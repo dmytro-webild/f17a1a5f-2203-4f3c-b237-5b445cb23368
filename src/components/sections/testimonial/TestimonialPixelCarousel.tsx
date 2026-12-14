@@ -1,46 +1,69 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import { motion, useReducedMotion } from "motion/react";
-import useEmblaCarousel from "embla-carousel-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import ImageScrollParallax from "@/components/animation/ImageScrollParallax";
-import GlyphPhoto from "@/components/kit/GlyphPhoto";
 import ScrambleLabel from "@/components/kit/ScrambleLabel";
-import { useKitMotion, usePreloadImages } from "@/components/kit/kitMotion";
+import { useKitMotion } from "@/components/kit/kitMotion";
 import Media from "@/components/kit/Media";
+
+gsap.registerPlugin(useGSAP);
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Quote = { quote: string; name: string; role?: string; imageSrc?: string; imageAlt?: string };
+export type Quote = {
+  quote: string;
+  name: string;
+  role?: string;
+  imageSrc?: string;
+  imageAlt?: string;
+};
 
-type TestimonialPixelCarouselProps = {
+export type TestimonialPixelCarouselProps = {
   number?: string;
   title?: string;
   label?: string;
   items?: Quote[];
+  autoplay?: number;
   className?: string;
 };
 
-const PEXELS = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=900`;
-
 const DEFAULT_ITEMS: Quote[] = [
   {
-    quote: "Northvane wrote our first check before we had a deck, then spent a year in the trenches with us.",
-    name: "Grace Tan",
-    role: "Founder, Ledgerline",
-    imageSrc: PEXELS(15780884),
+    quote: "Exceptional communication and precision throughout the building process.",
+    name: "Luke Fletcher",
+    role: "Project Manager",
+    imageSrc: "https://img.b2bpic.net/free-photo/middle-aged-hispanic-business-person_23-2151099215.jpg",
+    imageAlt: "Middle aged hispanic business person",
   },
   {
-    quote: "They understood the infrastructure from day one and never asked us to bend the roadmap for a round.",
-    name: "Tariq Haddad",
-    role: "CEO, Corelay",
-    imageSrc: PEXELS(2379004),
+    quote: "Their engineering team consistently meets our complex structural requirements.",
+    name: "Abigail Foster",
+    role: "Lead Architect",
+    imageSrc: "https://img.b2bpic.net/free-photo/cheerful-architectural-designer-enjoying-work-process_1262-18386.jpg",
+    imageAlt: "Cheerful architectural designer enjoying work process",
+  },
+  {
+    quote: "Reliable and transparent. They are my go-to firm for all local projects.",
+    name: "Caleb Barnes",
+    role: "Property Developer",
+    imageSrc: "https://img.b2bpic.net/free-photo/happy-senior-man-reading-book_23-2148399472.jpg",
+    imageAlt: "Happy senior man reading a book",
+  },
+  {
+    quote: "Safety was prioritized at every stage. A highly professional construction team.",
+    name: "Holly Price",
+    role: "Civil Engineer",
+    imageSrc: "https://img.b2bpic.net/free-photo/smiling-engineer-with-mug_23-2147766731.jpg",
+    imageAlt: "Smiling engineer with mug",
   },
 ];
 
 const GLYPHS = " .:*+<>/oO#";
 const LEFT = [0, 1, 0, 1, 0, 0, 0, 1, 0];
 const RIGHT = [0, 1, 0, 0, 0, 1, 0, 1, 0];
+const VISIBLE = 3;
 
 const Pixels = ({ cells }: { cells: number[] }) => (
   <div aria-hidden="true" className="grid size-3 grid-cols-3 gap-px">
@@ -50,33 +73,170 @@ const Pixels = ({ cells }: { cells: number[] }) => (
   </div>
 );
 
-const TestimonialPixelCarousel = ({ number = "07", title = "Founders", label = "SEC-07", items = DEFAULT_ITEMS, className }: TestimonialPixelCarouselProps) => {
+const TestimonialPixelCarousel = ({
+  number = "06",
+  title = "Client Voices",
+  label = "REVIEWS",
+  items = DEFAULT_ITEMS,
+  autoplay = 6,
+  className,
+}: TestimonialPixelCarouselProps) => {
   const reduce = useReducedMotion();
   const kit = useKitMotion();
-  const [emblaRef, embla] = useEmblaCarousel({ align: "start", loop: false });
-  const sectionRef = useRef<HTMLElement>(null);
-  usePreloadImages(sectionRef, "150%");
+  const rootRef = useRef<HTMLElement>(null);
+  const deckRef = useRef<HTMLDivElement>(null);
+  const goRef = useRef<(index: number) => void>(() => {});
   const [selected, setSelected] = useState(0);
 
-  const onSelect = useCallback(() => {
-    if (embla) setSelected(embla.selectedScrollSnap());
-  }, [embla]);
+  const count = items.length;
 
-  useEffect(() => {
-    if (!embla) return;
-    embla.on("select", onSelect);
-    embla.on("reInit", onSelect);
-    return () => {
-      embla.off("select", onSelect);
-      embla.off("reInit", onSelect);
-    };
-  }, [embla, onSelect]);
+  useGSAP(
+    () => {
+      const root = deckRef.current;
+      if (!root || !count) return;
+      const cards = gsap.utils.toArray<HTMLElement>("[data-item]", root);
+      const shades = cards.map((el) => el.querySelector<HTMLElement>("[data-shade]"));
+      const dots = gsap.utils.toArray<HTMLElement>("[data-dot]", root);
+      const fills = gsap.utils.toArray<HTMLElement>("[data-fill]", root);
+      const tilt = root.querySelector<HTMLElement>("[data-tilt]");
+      const isReduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const HALF = 0.45;
+      let active = 0;
+      let tl: gsap.core.Timeline | null = null;
+      let timer: gsap.core.Tween | null = null;
+      let visible = true;
+      let entered = isReduce;
 
-  const many = items.length > 1;
+      const depthOf = (i: number) => (i - active + count) % count;
+      const slot = (d: number) => ({
+        y: `${1.25 * Math.min(d, VISIBLE - 1)}em`,
+        scale: 1 - 0.05 * Math.min(d, VISIBLE - 1),
+        x: 0,
+        rotation: 0,
+        opacity: d < VISIBLE ? 1 : 0,
+        zIndex: count - d,
+      });
+      const shadeOf = (d: number) => ({ opacity: Math.min(d, VISIBLE - 1) * 0.08 });
+
+      const sync = () => {
+        if (!timer) return;
+        if (visible) timer.resume();
+        else timer.pause();
+      };
+
+      const startTimer = () => {
+        timer?.kill();
+        timer = null;
+        gsap.set(fills, { scaleX: 0 });
+        if (count < 2 || autoplay <= 0) return;
+        if (fills[active]) {
+          timer = gsap.to(fills[active], {
+            scaleX: 1,
+            duration: autoplay,
+            ease: "none",
+            onComplete: () => goRef.current((active + 1) % count),
+          });
+          sync();
+        }
+      };
+
+      const place = (out = -1) => {
+        tl?.kill();
+        tl = gsap.timeline();
+        cards.forEach((el, i) => {
+          const d = depthOf(i);
+          const { zIndex, ...rest } = slot(d);
+          el.setAttribute("aria-hidden", d === 0 ? "false" : "true");
+          const flying = Math.abs(Number(gsap.getProperty(el, "x"))) > 1;
+          if ((i === out || (flying && d !== 0)) && !isReduce) {
+            const w = el.offsetWidth;
+            const narrow = window.innerWidth < 768;
+            const room =
+              window.innerWidth -
+              el.getBoundingClientRect().left +
+              Number(gsap.getProperty(el, "x")) -
+              w * (narrow ? 0.85 : 0.6);
+            const x = Math.max(w * 0.35, Math.min(w * 1.12, room));
+            tl!
+              .set(el, { zIndex: count + 1 }, 0)
+              .to(el, { x, rotation: 6, scale: narrow ? 0.9 : 1, duration: HALF, ease: "power2.out" }, 0)
+              .call(() => {
+                el.dataset.status = "inactive";
+              }, [], HALF)
+              .set(el, { zIndex }, HALF)
+              .to(el, { ...rest, opacity: 1, duration: HALF, ease: "power3.inOut" }, HALF);
+            if (d >= VISIBLE) tl!.to(el, { opacity: 0, duration: 0.25, ease: "power1.out" }, HALF * 2 - 0.15);
+            if (shades[i]) tl!.to(shades[i], { ...shadeOf(d), duration: HALF, ease: "power2.inOut" }, HALF);
+            return;
+          }
+          el.dataset.status = d === 0 ? "active" : "inactive";
+          const dur = isReduce ? 0 : 0.6;
+          if (shades[i]) tl!.to(shades[i], { ...shadeOf(d), duration: dur, ease: "power3.out" }, 0);
+          tl!.set(el, { zIndex }, 0).to(el, { ...rest, duration: dur, ease: "power3.out" }, 0);
+        });
+      };
+
+      const goTo = (next: number) => {
+        if (next === active || next < 0 || next >= count) return;
+        const out = active;
+        active = next;
+        setSelected(next);
+        dots.forEach((dot, i) => {
+          dot.toggleAttribute("data-active", i === active);
+          if (i === active) dot.setAttribute("aria-current", "true");
+          else dot.removeAttribute("aria-current");
+        });
+        place(out);
+        startTimer();
+      };
+      goRef.current = goTo;
+
+      cards.forEach((el, i) => {
+        gsap.set(el, { ...slot(depthOf(i)), transformOrigin: "50% 100%" });
+        if (shades[i]) gsap.set(shades[i], shadeOf(depthOf(i)));
+      });
+
+      if (!isReduce && tilt) {
+        gsap.set(tilt, { rotationX: 24, rotationY: -10, y: 80, z: -180, transformOrigin: "50% 100%" });
+        gsap.set(root, { opacity: 0 });
+      }
+
+      const enter = () => {
+        if (entered || !tilt) return;
+        entered = true;
+        gsap.to(root, { opacity: 1, duration: 0.8, ease: "power2.out" });
+        gsap.to(tilt, { rotationX: 0, rotationY: 0, y: 0, z: 0, duration: 1.4, ease: "expo.out" });
+      };
+
+      let inView = true;
+      const onVisibility = () => {
+        visible = !document.hidden && inView;
+        sync();
+      };
+      const io = new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        if (inView) enter();
+        onVisibility();
+      });
+      io.observe(root);
+      document.addEventListener("visibilitychange", onVisibility);
+      startTimer();
+
+      return () => {
+        io.disconnect();
+        document.removeEventListener("visibilitychange", onVisibility);
+        goRef.current = () => {};
+      };
+    },
+    { scope: deckRef, dependencies: [count, autoplay] },
+  );
+
+  const many = count > 1;
 
   return (
-    <section ref={sectionRef} aria-label={title} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
+    <section ref={rootRef} aria-label={title} className={cn("relative py-[var(--section-space)] text-foreground overflow-hidden", className)}>
       <div className="mx-auto w-[var(--container)]">
+        {/* Section Header */}
         <div className="flex flex-col items-center text-center">
           <ScrambleLabel
             text={number}
@@ -123,111 +283,130 @@ const TestimonialPixelCarousel = ({ number = "07", title = "Founders", label = "
           </div>
         </div>
 
-        <div ref={emblaRef} className="mt-[clamp(1.5rem,3vw,3rem)] cursor-grab overflow-hidden active:cursor-grabbing">
-          <div className="-mr-2 flex touch-pan-y">
-            {items.map((item, index) => {
-              const active = index === selected;
-              return (
-                <div
-                  key={index}
-                  role="group"
-                  aria-roledescription="slide"
-                  aria-label={`${index + 1} of ${items.length}`}
-                  className="flex min-w-0 shrink-0 grow-0 basis-full pr-2"
-                >
-                  <div className="kit-card grid w-full grid-cols-1 gap-[clamp(1.5rem,3vw,3rem)] p-[clamp(1.25rem,2vw,1.75rem)] text-card-foreground lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]">
-                  {item.imageSrc ? (
-                    <GlyphPhoto src={item.imageSrc} alt={item.imageAlt ?? item.name} className="hidden aspect-[4/5] lg:block">
-                      <ImageScrollParallax
-                        imageSrc={item.imageSrc}
-                        imageAlt={item.imageAlt ?? item.name}
-                        strength={0.12}
-                        className="absolute inset-0 aspect-auto h-full rounded-none bg-background"
-                      />
-                    </GlyphPhoto>
-                  ) : (
-                    <div className="hidden lg:block" />
-                  )}
-                  <div className="flex min-w-0 flex-col">
-                    <div className="overflow-hidden pb-[0.15em] -mb-[0.15em]">
-                      <motion.p
-                        initial={false}
-                        animate={reduce || active ? { y: "0%", opacity: 1 } : { y: "100%", opacity: 0 }}
-                        transition={
-                          active
-                            ? { duration: kit.slow, ease: kit.ease, delay: reduce ? 0 : 0.25 }
-                            : { duration: kit.fast, ease: kit.easeInOut }
-                        }
-                        className="max-w-[30ch] text-balance text-[length:calc(var(--text-h2)*0.5)] leading-[1.15] tracking-[-0.02em]"
-                      >
-                        {item.quote}
-                      </motion.p>
-                    </div>
-                    <div className="mt-auto flex flex-col pt-[clamp(2rem,4vw,3.5rem)]">
-                      <div className="flex items-center gap-3 border-t border-border py-3 last:border-b">
-                        {item.imageSrc && (
-                          <Media
-                            src={item.imageSrc}
-                            alt=""
-                            aria-hidden="true"
-                            loading="lazy"
-                            decoding="async"
-                            className="size-10 shrink-0 object-cover lg:hidden"
-                          />
-                        )}
-                        <div aria-hidden="true" className="size-1.5 shrink-0 bg-accent" />
-                        <h3 className="min-w-0 text-[length:var(--text-small)] uppercase leading-[1.2] tracking-[-0.01em] [overflow-wrap:anywhere]">
-                          {item.name}
-                        </h3>
+        {/* Swinging Quote Card Container */}
+        <div
+          ref={deckRef}
+          role="region"
+          aria-roledescription="carousel"
+          aria-label={title}
+          className="mx-auto mt-[clamp(2.5rem,5vw,4.5rem)] flex w-full max-w-[54em] flex-col items-center gap-8 [perspective:1600px]"
+        >
+          <div data-tilt className="grid w-full min-h-[22rem] md:min-h-[20rem]">
+            {items.map((item, i) => (
+              <div
+                key={i}
+                data-item
+                data-effect-copy
+                data-status={i === 0 ? "active" : "inactive"}
+                aria-hidden={i !== 0}
+                className="kit-card relative col-start-1 row-start-1 flex min-w-0 flex-col justify-between gap-6 overflow-hidden p-[clamp(1.5rem,3vw,3rem)] text-card-foreground shadow-[0_1.5em_3em_-1.5em_transparent] transition-shadow duration-500 ease-out data-[status=active]:shadow-[0_1.5em_3em_-1.5em_color-mix(in_srgb,var(--accent)_20%,transparent)] [backface-visibility:hidden]"
+              >
+                {/* Card Top: Client Photo / Avatar & Badge */}
+                <div className="flex items-center justify-between border-b border-border pb-4">
+                  <div className="flex items-center gap-3">
+                    {item.imageSrc && (
+                      <div className="relative size-12 shrink-0 overflow-hidden rounded-none border border-border bg-background">
+                        <Media
+                          src={item.imageSrc}
+                          alt={item.imageAlt ?? item.name}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover"
+                        />
                       </div>
+                    )}
+                    <div>
+                      <h3 className="text-[length:var(--text-small)] font-mono uppercase tracking-wide text-foreground">
+                        {item.name}
+                      </h3>
                       {item.role && (
-                        <div className="flex items-center gap-3 border-t border-border py-3 last:border-b">
-                          <p className="min-w-0 text-[length:var(--text-small)] leading-[1.2] text-muted-foreground">{item.role}</p>
-                        </div>
+                        <p className="text-[length:var(--text-small)] text-muted-foreground">
+                          {item.role}
+                        </p>
                       )}
                     </div>
                   </div>
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-[length:var(--text-label)] text-accent">
+                      [{String(i + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}]
+                    </span>
                   </div>
                 </div>
-              );
-            })}
-          </div>
-        </div>
 
-        {many && (
-          <div className="mt-[clamp(2rem,4vw,3.5rem)] flex items-center justify-center gap-4">
-            <button
-              type="button"
-              aria-label="Previous"
-              onClick={() => embla?.scrollPrev()}
-              className="grid size-[2.125rem] place-items-center bg-card transition-opacity duration-300 disabled:opacity-40"
-              disabled={selected === 0}
-            >
-              <Pixels cells={LEFT} />
-            </button>
-            <div className="flex flex-wrap items-center justify-center gap-2">
-              {items.map((_, index) => (
-                <button
-                  key={index}
-                  type="button"
-                  aria-label={`Go to ${index + 1}`}
-                  aria-current={index === selected}
-                  onClick={() => embla?.scrollTo(index)}
-                  className={cn("size-3 border border-accent transition-colors duration-300", index === selected ? "bg-accent" : "bg-transparent")}
+                {/* Card Body: Quote */}
+                <p
+                  data-quote
+                  className="font-heading text-[length:calc(var(--text-h2)*0.65)] lg:text-[length:calc(var(--text-h2)*0.85)] font-medium leading-[1.2] tracking-[var(--heading-tracking)] text-balance [overflow-wrap:anywhere]"
+                >
+                  "{item.quote}"
+                </p>
+
+                {/* Card Bottom / Footer accent */}
+                <div data-meta className="flex items-center gap-2 border-t border-border/60 pt-3">
+                  <div aria-hidden="true" className="size-1.5 bg-accent shrink-0" />
+                  <span className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+                    Verified Client Review
+                  </span>
+                </div>
+
+                {/* Card Depth Shade */}
+                <div
+                  data-shade
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-background opacity-0"
                 />
-              ))}
-            </div>
-            <button
-              type="button"
-              aria-label="Next"
-              onClick={() => embla?.scrollNext()}
-              className="grid size-[2.125rem] place-items-center bg-card transition-opacity duration-300 disabled:opacity-40"
-              disabled={selected === items.length - 1}
-            >
-              <Pixels cells={RIGHT} />
-            </button>
+              </div>
+            ))}
           </div>
-        )}
+
+          {/* Navigation Dots and Arrows */}
+          {many && (
+            <div className="flex flex-col items-center gap-4 mt-2">
+              <div className="flex items-center justify-center gap-4">
+                <button
+                  type="button"
+                  aria-label="Previous testimonial"
+                  onClick={() => goRef.current((selected - 1 + count) % count)}
+                  className="grid size-[2.125rem] place-items-center bg-card border border-border hover:border-accent transition-colors duration-300"
+                >
+                  <Pixels cells={LEFT} />
+                </button>
+
+                <div className="flex items-center gap-2">
+                  {items.map((_, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      aria-label={`Show testimonial ${i + 1}`}
+                      aria-current={i === selected ? "true" : undefined}
+                      data-dot
+                      data-active={i === 0 || undefined}
+                      onClick={() => goRef.current(i)}
+                      className="group/dot cursor-pointer p-1"
+                    >
+                      <div className="relative h-2 w-2 overflow-hidden rounded-none border border-accent/40 bg-card transition-[width] duration-500 group-data-[active]/dot:w-10">
+                        <div
+                          data-fill
+                          className="absolute inset-0 origin-left bg-accent"
+                          style={{ transform: "scaleX(0)" }}
+                        />
+                      </div>
+                    </button>
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  aria-label="Next testimonial"
+                  onClick={() => goRef.current((selected + 1) % count)}
+                  className="grid size-[2.125rem] place-items-center bg-card border border-border hover:border-accent transition-colors duration-300"
+                >
+                  <Pixels cells={RIGHT} />
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );
