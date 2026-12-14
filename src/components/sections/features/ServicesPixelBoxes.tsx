@@ -38,7 +38,7 @@ const DEFAULT_ITEMS: ServiceItem[] = [
     description: "High-grade civil infrastructure engineering for bridges, highways, and public works.",
     tag: "Civil",
     href: "#contact",
-    imageSrc: "https://img.b2bpic.net/free-photo/low-angle-shot-big-blue-metal-bridge-sunny-day_181624-2755.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/low-angle-shot-big-blue-metal-bridge-sunny-day_181624-2755.jpg?_wi=1",
     imageAlt: "Civil Infrastructure Engineering"
   },
   {

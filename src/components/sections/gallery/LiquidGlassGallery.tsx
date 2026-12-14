@@ -50,7 +50,7 @@ const defaultItems: GalleryItem[] = [
     title: "Treasury on autopilot",
     description: "Automated treasury management and financial flow operations for high-growth tech teams.",
     tag: "Fintech",
-    imageSrc: "https://img.b2bpic.net/free-photo/empty-high-end-workspace-with-advanced-tech-tools-enhancing-productivity_482257-119752.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/empty-high-end-workspace-with-advanced-tech-tools-enhancing-productivity_482257-119752.jpg?_wi=1",
     imageAlt: "Empty high end workspace with advanced tech tools enhancing productivity",
   },
   {
@@ -64,7 +64,7 @@ const defaultItems: GalleryItem[] = [
     title: "Underwriting in minutes",
     description: "AI-driven automated risk assessment and instant credit decisioning engine for enterprise financing.",
     tag: "Fintech AI",
-    imageSrc: "https://img.b2bpic.net/free-photo/empty-high-end-workspace-with-advanced-tech-tools-enhancing-productivity_482257-119752.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/empty-high-end-workspace-with-advanced-tech-tools-enhancing-productivity_482257-119752.jpg?_wi=2",
     imageAlt: "Empty high end workspace with advanced tech tools enhancing productivity",
   },
 ];
