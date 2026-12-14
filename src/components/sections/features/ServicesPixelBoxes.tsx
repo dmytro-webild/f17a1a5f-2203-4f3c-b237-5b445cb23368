@@ -46,40 +46,40 @@ const DEFAULT_ITEMS: ServiceItem[] = [
     description: "Sustainable urban design and land development planning for high-density modern spaces.",
     tag: "Planning",
     href: "#contact",
-    imageSrc: "photo://urban master planning city model architecture",
-    imageAlt: "Urban Master Planning"
+    imageSrc: "https://img.b2bpic.net/free-photo/rendering-miniature-world_23-2150879856.jpg",
+    imageAlt: "Rendering of a miniature world"
   },
   {
     title: "Commercial Construction",
     description: "Large-scale commercial building projects built to strict safety and engineering codes.",
     tag: "Commercial",
     href: "#contact",
-    imageSrc: "photo://commercial construction building skyscraper site",
-    imageAlt: "Commercial Construction"
+    imageSrc: "https://img.b2bpic.net/free-photo/spacious-residential-complex-waterfront-with-reflection-modern-building-construction_169016-69211.jpg",
+    imageAlt: "Spacious residential complex on the waterfront with reflection modern building under construction"
   },
   {
     title: "Steel Frame Engineering",
     description: "Precision structural steel frameworks designed for maximum durability and stability.",
     tag: "Structural",
     href: "#contact",
-    imageSrc: "photo://structural steel frame engineering building",
-    imageAlt: "Steel Frame Engineering"
+    imageSrc: "https://img.b2bpic.net/free-photo/low-angle-view-skyscrapers_1359-44.jpg",
+    imageAlt: "low angle view of skyscrapers"
   },
   {
     title: "Eco-Friendly Building",
     description: "Sustainable construction practices reducing energy costs and environmental footprint.",
     tag: "Eco",
     href: "#contact",
-    imageSrc: "photo://sustainable eco friendly green building architecture",
-    imageAlt: "Eco-Friendly Building"
+    imageSrc: "https://img.b2bpic.net/free-photo/view-city-with-apartment-buildings-green-vegetation_23-2150439373.jpg",
+    imageAlt: "View of city with apartment buildings and green vegetation"
   },
   {
     title: "Foundation Engineering",
     description: "Robust deep foundation designs engineered to support complex structural loads.",
     tag: "Foundation",
     href: "#contact",
-    imageSrc: "photo://foundation engineering heavy construction machinery",
-    imageAlt: "Foundation Engineering"
+    imageSrc: "https://img.b2bpic.net/free-photo/building-construction_1122-1168.jpg",
+    imageAlt: "Building under construction"
   }
 ];
 
@@ -122,7 +122,7 @@ const ServicesPixelBoxes = ({
     description: item.description,
     tag: item.tag,
     href: item.href,
-    imageSrc: item.imageSrc || imageSrc || `photo://construction engineering service ${index + 1}`,
+    imageSrc: item.imageSrc || imageSrc || `https://img.b2bpic.net/free-photo/people-working-construction-site_23-2151889144.jpg`,
     imageAlt: item.imageAlt || item.title
   }));
 
