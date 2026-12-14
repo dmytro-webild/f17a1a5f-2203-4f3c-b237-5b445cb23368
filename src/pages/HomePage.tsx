@@ -31,8 +31,8 @@ export default function HomePage() {
             href: "#contact"
           }}
           secondaryButton={{
-            text: "Call Now",
-            href: "tel:+14158901234"
+            text: "Call +923459070806",
+            href: "tel:+923459070806"
           }}
           introDelay={1.4}
         />
@@ -253,7 +253,7 @@ export default function HomePage() {
             },
             {
               title: "How do I request a project estimate or site inspection?",
-              description: "You can call our engineering office directly or submit your project details through our online inquiry form to schedule a site review with our team."
+              description: "You can call our engineering office directly at +923459070806 or submit your project details through our online inquiry form to schedule a site review with our team."
             }
           ]}
         />
@@ -264,7 +264,8 @@ export default function HomePage() {
           index="08"
           tag="QUOTATION & INQUIRIES"
           title="Request a Quotation"
-          subtitle="Submit your project details and attach your PDF drawings or blueprints for an accurate engineering cost estimate."
+          subtitle="Submit your project details and attach your PDF drawings or blueprints for an accurate engineering cost estimate, or call our team directly at +923459070806."
+          directPhone="+923459070806"
           topics={[
             "Commercial Build",
             "Residential Project",

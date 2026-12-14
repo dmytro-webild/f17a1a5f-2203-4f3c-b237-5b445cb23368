@@ -90,6 +90,19 @@ export default function Layout() {
               ]
             },
             {
+              title: "Contact",
+              links: [
+                {
+                  text: "Call: +923459070806",
+                  href: "tel:+923459070806"
+                },
+                {
+                  text: "Request Quote",
+                  href: "#contact"
+                }
+              ]
+            },
+            {
               title: "Legal",
               links: [
                 {
@@ -104,7 +117,7 @@ export default function Layout() {
             }
           ]}
           infoLabel="Overview"
-          statement="Tech Engg Services provides premium construction and structural engineering solutions for commercial and residential builds, backed by a 99% satisfaction rate across 250+ completed projects."
+          statement="Tech Engg Services provides premium construction and structural engineering solutions. Reach our office directly at +923459070806 or request a quotation online."
           copyright="© 2026 Tech Engg Services. All rights reserved."
         />
       </footer>

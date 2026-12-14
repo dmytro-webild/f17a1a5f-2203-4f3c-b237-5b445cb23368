@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import { Upload, FileText, X } from "lucide-react";
+import { Upload, FileText, X, Phone } from "lucide-react";
 import { motion, useReducedMotion, type Variants } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -28,6 +28,7 @@ type ContactFormPhotoProps = {
   successText?: string;
   sendingText?: string;
   errorText?: string;
+  directPhone?: string;
   imageSrc?: string;
   imageAlt?: string;
   labels?: {
@@ -56,6 +57,7 @@ const ContactFormPhoto = ({
   tag = "QUOTATION & INQUIRIES",
   title = "Request a Quotation",
   subtitle = "Submit your project specifications and upload PDF drawings for a comprehensive engineering cost estimate.",
+  directPhone = "+923459070806",
   topics = ["Commercial Build", "Residential Project", "Civil Infrastructure", "Structural Engineering"],
   buttonText = "Submit Quotation Request",
   successText = "Thank you! Your quotation request and PDF drawings have been received. Our engineering team will review your plans and contact you within 24 hours.",
@@ -157,6 +159,17 @@ const ContactFormPhoto = ({
             <p className="mt-4 max-w-2xl text-[length:var(--text-body)] text-muted-foreground">
               {subtitle}
             </p>
+          )}
+          {directPhone && (
+            <div className="mt-4 flex justify-center">
+              <a
+                href={`tel:${directPhone.replace(/\s+/g, "")}`}
+                className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-4 py-2 text-[length:var(--text-small)] font-mono text-accent hover:bg-accent/20 transition-colors"
+              >
+                <Phone className="size-4 shrink-0" />
+                <span>Call Directly: {directPhone}</span>
+              </a>
+            </div>
           )}
         </motion.div>
 
