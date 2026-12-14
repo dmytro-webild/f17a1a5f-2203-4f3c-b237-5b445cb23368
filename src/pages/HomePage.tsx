@@ -78,37 +78,49 @@ export default function HomePage() {
               title: "Civil Infrastructure",
               description: "High-grade civil infrastructure engineering for bridges, highways, and public works.",
               tag: "Civil",
-              href: "#contact"
+              href: "#contact",
+              imageSrc: "https://img.b2bpic.net/free-photo/low-angle-shot-big-blue-metal-bridge-sunny-day_181624-2755.jpg",
+              imageAlt: "Civil Infrastructure Engineering"
             },
             {
               title: "Urban Master Planning",
               description: "Sustainable urban design and land development planning for high-density modern spaces.",
               tag: "Planning",
-              href: "#contact"
+              href: "#contact",
+              imageSrc: "photo://urban master planning city model architecture",
+              imageAlt: "Urban Master Planning"
             },
             {
               title: "Commercial Construction",
               description: "Large-scale commercial building projects built to strict safety and engineering codes.",
               tag: "Commercial",
-              href: "#contact"
+              href: "#contact",
+              imageSrc: "photo://commercial construction building skyscraper site",
+              imageAlt: "Commercial Construction"
             },
             {
               title: "Steel Frame Engineering",
               description: "Precision structural steel frameworks designed for maximum durability and stability.",
               tag: "Structural",
-              href: "#contact"
+              href: "#contact",
+              imageSrc: "photo://structural steel frame engineering building",
+              imageAlt: "Steel Frame Engineering"
             },
             {
               title: "Eco-Friendly Building",
               description: "Sustainable construction practices reducing energy costs and environmental footprint.",
               tag: "Eco",
-              href: "#contact"
+              href: "#contact",
+              imageSrc: "photo://sustainable eco friendly green building architecture",
+              imageAlt: "Eco-Friendly Building"
             },
             {
               title: "Foundation Engineering",
               description: "Robust deep foundation designs engineered to support complex structural loads.",
               tag: "Foundation",
-              href: "#contact"
+              href: "#contact",
+              imageSrc: "photo://foundation engineering heavy construction machinery",
+              imageAlt: "Foundation Engineering"
             }
           ]}
         />
