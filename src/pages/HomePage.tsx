@@ -1,0 +1,292 @@
+import HeroGlyphField from "@/components/sections/hero/HeroGlyphField";
+import AboutStatementBoxes from "@/components/sections/about/AboutStatementBoxes";
+import ServicesPixelBoxes from "@/components/sections/features/ServicesPixelBoxes";
+import CtaGlyphResolve from "@/components/sections/statement/CtaGlyphResolve";
+import GalleryGlyphRail from "@/components/sections/gallery/GalleryGlyphRail";
+import TestimonialPixelCarousel from "@/components/sections/testimonial/TestimonialPixelCarousel";
+import FaqPixelToggleRows from "@/components/sections/faq/FaqPixelToggleRows";
+import ContactFormPhoto from "@/components/sections/contact/ContactFormPhoto";
+import GlyphFieldStage from "@/components/kit/GlyphFieldStage";
+import LoaderGlyphColumns from "@/components/loaders/LoaderGlyphColumns";
+
+export default function HomePage() {
+  return (
+    <>
+      <GlyphFieldStage
+        introDelay={1.4}
+        variant="architecture"
+      />
+
+      <LoaderGlyphColumns
+        brand="Tech Engg Services"
+        introDelay={1.4}
+      />
+
+      <div id="hero" data-webild-section="HeroGlyphField" data-webild-section-id="HeroGlyphField-1" data-section="hero">
+        <HeroGlyphField
+          title="Build With Precision"
+          description="Tech Engg Services delivers premium construction and structural engineering solutions for commercial and residential builds."
+          primaryButton={{
+            text: "Get in Touch",
+            href: "#contact"
+          }}
+          secondaryButton={{
+            text: "Call Now",
+            href: "tel:+14158901234"
+          }}
+          introDelay={1.4}
+        />
+      </div>
+
+      <div id="about" data-webild-section="AboutStatementBoxes" data-webild-section-id="AboutStatementBoxes-1" data-section="about">
+        <AboutStatementBoxes
+          number="01"
+          label="SEC-01"
+          title="About Us"
+          tag="Expertise"
+          description="Tech Engg Services delivers high-grade structural engineering and reliable construction solutions for both commercial and residential projects across the region."
+          body="Our team of licensed engineers and construction specialists works closely with clients from initial concept through final delivery. We prioritize structural integrity, site safety, and timely project completion on every build."
+          items={[
+            {
+              title: "Projects Done",
+              value: "250+",
+              description: "Completed residential and commercial builds."
+            },
+            {
+              title: "Active Clients",
+              value: "150+",
+              description: "Trusted partners across the region."
+            },
+            {
+              title: "Years Active",
+              value: "20+",
+              description: "Delivering engineering excellence since 2006."
+            }
+          ]}
+        />
+      </div>
+
+      <div id="services" data-webild-section="ServicesPixelBoxes" data-webild-section-id="ServicesPixelBoxes-1" data-section="services" data-scene>
+        <ServicesPixelBoxes
+          number="02"
+          label="SERVICES"
+          title="Engineering Services"
+          imageSrc="https://img.b2bpic.net/free-photo/low-angle-shot-big-blue-metal-bridge-sunny-day_181624-2755.jpg"
+          imageAlt="Low angle shot of a big blue metal bridge on a sunny day"
+          items={[
+            {
+              title: "Civil Infrastructure",
+              description: "High-grade civil infrastructure engineering for bridges, highways, and public works.",
+              tag: "Civil",
+              href: "#contact"
+            },
+            {
+              title: "Urban Master Planning",
+              description: "Sustainable urban design and land development planning for high-density modern spaces.",
+              tag: "Planning",
+              href: "#contact"
+            },
+            {
+              title: "Commercial Construction",
+              description: "Large-scale commercial building projects built to strict safety and engineering codes.",
+              tag: "Commercial",
+              href: "#contact"
+            },
+            {
+              title: "Steel Frame Engineering",
+              description: "Precision structural steel frameworks designed for maximum durability and stability.",
+              tag: "Structural",
+              href: "#contact"
+            },
+            {
+              title: "Eco-Friendly Building",
+              description: "Sustainable construction practices reducing energy costs and environmental footprint.",
+              tag: "Eco",
+              href: "#contact"
+            },
+            {
+              title: "Foundation Engineering",
+              description: "Robust deep foundation designs engineered to support complex structural loads.",
+              tag: "Foundation",
+              href: "#contact"
+            }
+          ]}
+        />
+      </div>
+
+      <div id="cta" data-webild-section="CtaGlyphResolve" data-webild-section-id="CtaGlyphResolve-1" data-section="cta">
+        <CtaGlyphResolve
+          title="Quality You Can Trust"
+          imageSrc="https://img.b2bpic.net/free-photo/contractor-talking-phone_23-2147710780.jpg"
+          imageAlt="Contractor talking on phone"
+          primaryButton={{
+            text: "Request a Quote",
+            href: "#contact"
+          }}
+          secondaryButton={{
+            text: "View Services",
+            href: "#services"
+          }}
+        />
+      </div>
+
+      <div id="gallery" data-webild-section="GalleryGlyphRail" data-webild-section-id="GalleryGlyphRail-1" data-section="gallery" data-scene>
+        <GalleryGlyphRail
+          number="05"
+          title="Featured Projects"
+          code="SEC-05"
+          items={[
+            {
+              title: "Apex Commercial Complex",
+              description: "Multi-storey steel structure with modern curtain wall facade and seismic retrofitting.",
+              tag: "Commercial",
+              imageSrc: "https://img.b2bpic.net/free-photo/low-angle-shot-beautiful-glass-building-blue-sky_181624-6231.jpg",
+              imageAlt: "Low angle shot of a beautiful glass building under the blue sky"
+            },
+            {
+              title: "Harbor Truss Bridge",
+              description: "Heavy engineering steel bridge structural design and load testing implementation.",
+              tag: "Infrastructure",
+              imageSrc: "https://img.b2bpic.net/free-photo/modern-bridge-with-road-signs-traffic-lights_657883-657.jpg",
+              imageAlt: "Modern bridge with road signs and traffic lights"
+            },
+            {
+              title: "Highrise Foundation Project",
+              description: "Deep excavation, concrete reinforcement, and structural foundation planning.",
+              tag: "Structural",
+              imageSrc: "https://img.b2bpic.net/free-photo/view-heavy-machinery-used-construction-industry_23-2151307819.jpg",
+              imageAlt: "View of heavy machinery used in the construction industry"
+            },
+            {
+              title: "Industrial Site Supervision",
+              description: "On-site quality management and engineering compliance for industrial facilities.",
+              tag: "Industrial",
+              imageSrc: "https://img.b2bpic.net/free-photo/constructors-discussing-draft_23-2147710747.jpg",
+              imageAlt: "Constructors discussing draft"
+            },
+            {
+              title: "Residential Structural Plan",
+              description: "Precision engineering plans and load calculation checks for residential builds.",
+              tag: "Residential",
+              imageSrc: "https://img.b2bpic.net/free-photo/man-enjoying-sudoku-game-paper_23-2149073695.jpg",
+              imageAlt: "Man enjoying a sudoku game on paper"
+            },
+            {
+              title: "Civic Infrastructure Design",
+              description: "Comprehensive structural documentation and material specification blueprints.",
+              tag: "Engineering",
+              imageSrc: "https://img.b2bpic.net/free-photo/blue-print-with-spirit-level-brushes_23-2148393139.jpg",
+              imageAlt: "Blue print with spirit level and brushes"
+            }
+          ]}
+        />
+      </div>
+
+      <div id="testimonial" data-webild-section="TestimonialPixelCarousel" data-webild-section-id="TestimonialPixelCarousel-1" data-section="testimonial">
+        <TestimonialPixelCarousel
+          number="06"
+          title="Client Voices"
+          label="REVIEWS"
+          items={[
+            {
+              quote: "Exceptional communication and precision throughout the building process.",
+              name: "Luke Fletcher",
+              role: "Project Manager",
+              imageSrc: "https://img.b2bpic.net/free-photo/smiley-man-standing-office-medium-shot_23-2148327019.jpg",
+              imageAlt: "Smiley man standing in an office medium shot"
+            },
+            {
+              quote: "Their engineering team consistently meets our complex structural requirements.",
+              name: "Abigail Foster",
+              role: "Lead Architect",
+              imageSrc: "https://img.b2bpic.net/free-photo/portrait-beautiful-female-architect-place-work_329181-4281.jpg",
+              imageAlt: "Portrait of beautiful female architect in place of work"
+            },
+            {
+              quote: "Reliable and transparent. They are my go-to firm for all local projects.",
+              name: "Caleb Barnes",
+              role: "Property Developer",
+              imageSrc: "https://img.b2bpic.net/free-photo/thoughtful-mature-person-reading-educational-papers-university-library_482257-127645.jpg",
+              imageAlt: "Thoughtful mature person reading educational papers in a university library"
+            },
+            {
+              quote: "Safety was prioritized at every stage. A highly professional construction team.",
+              name: "Holly Price",
+              role: "Civil Engineer",
+              imageSrc: "https://img.b2bpic.net/free-photo/friendly-female-architect-with-helmet_23-2147702530.jpg",
+              imageAlt: "Friendly female architect with helmet"
+            }
+          ]}
+        />
+      </div>
+
+      <div id="faq" data-webild-section="FaqPixelToggleRows" data-webild-section-id="FaqPixelToggleRows-1" data-section="faq">
+        <FaqPixelToggleRows
+          index="09"
+          tag="SEC-09"
+          title="FAQ"
+          items={[
+            {
+              title: "What regions do Tech Engg Services cover?",
+              description: "We provide comprehensive structural engineering and construction services across the entire metropolitan area and surrounding regions for commercial and residential builds."
+            },
+            {
+              title: "Do you provide complimentary initial consultations?",
+              description: "Yes, we offer free initial project consultations and structural assessments to evaluate your site requirements, budget, and construction timeline."
+            },
+            {
+              title: "How long does a typical construction project take?",
+              description: "Project timelines vary based on scope and structural complexity. We establish detailed, realistic schedules after completing our initial site analysis and engineering review."
+            },
+            {
+              title: "Are your engineering and construction teams fully licensed?",
+              description: "Yes, Tech Engg Services is fully licensed, bonded, and insured for all structural engineering, general contracting, and site construction operations."
+            },
+            {
+              title: "Can you work with existing architectural drawings?",
+              description: "Our engineering specialists regularly review third-party architectural plans to refine structural integrity, ensure local code compliance, and optimize construction costs."
+            },
+            {
+              title: "How do I request a project estimate or site inspection?",
+              description: "You can call our engineering office directly or submit your project details through our online inquiry form to schedule a site review with our team."
+            }
+          ]}
+        />
+      </div>
+
+      <div id="contact" data-webild-section="ContactFormPhoto" data-webild-section-id="ContactFormPhoto-1" data-section="contact">
+        <ContactFormPhoto
+          index="08"
+          tag="CONTACT"
+          title="Start Your Project"
+          topics={[
+            "Commercial",
+            "Residential",
+            "Structural",
+            "General"
+          ]}
+          buttonText="Submit Inquiry"
+          successText="Thank you. Our team will contact you within 24 hours."
+          imageSrc="https://img.b2bpic.net/free-photo/view-steel-hammer-with-other-construction-elements-tools_23-2150576378.jpg"
+          imageAlt="View of steel hammer with other construction elements and tools"
+          sendingText="Sending..."
+          errorText="Not sent, please try again"
+          labels={{
+            firstName: "First name *",
+            lastName: "Last name *",
+            email: "Email *",
+            company: "Company",
+            message: "Message *",
+            topic: "Project type *"
+          }}
+          placeholders={{
+            firstName: "First name",
+            lastName: "Last name",
+            company: "Company name",
+            message: "Tell us about your project requirements and timeline"
+          }}
+        />
+      </div>
+    </>
+  );
+}

@@ -1,0 +1,11 @@
+src/components/Layout.tsx
+src/components/sections/about/AboutStatementBoxes.tsx
+src/components/sections/contact/ContactFormPhoto.tsx
+src/components/sections/faq/FaqPixelToggleRows.tsx
+src/components/sections/features/ServicesPixelBoxes.tsx
+src/components/sections/footer/FooterIndexColumns.tsx
+src/components/sections/gallery/GalleryGlyphRail.tsx
+src/components/sections/hero/HeroGlyphField.tsx
+src/components/sections/statement/CtaGlyphResolve.tsx
+src/components/sections/testimonial/TestimonialPixelCarousel.tsx
+src/pages/HomePage.tsx
