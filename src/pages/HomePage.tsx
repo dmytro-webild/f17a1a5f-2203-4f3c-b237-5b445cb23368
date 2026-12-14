@@ -257,33 +257,37 @@ export default function HomePage() {
       <div id="contact" data-webild-section="ContactFormPhoto" data-webild-section-id="ContactFormPhoto-1" data-section="contact">
         <ContactFormPhoto
           index="08"
-          tag="CONTACT"
-          title="Start Your Project"
+          tag="QUOTATION & INQUIRIES"
+          title="Request a Quotation"
+          subtitle="Submit your project details and attach your PDF drawings or blueprints for an accurate engineering cost estimate."
           topics={[
-            "Commercial",
-            "Residential",
-            "Structural",
-            "General"
+            "Commercial Build",
+            "Residential Project",
+            "Civil Infrastructure",
+            "Structural Design"
           ]}
-          buttonText="Submit Inquiry"
-          successText="Thank you. Our team will contact you within 24 hours."
+          buttonText="Submit Quotation Request"
+          successText="Thank you! Your quotation request and PDF drawings have been submitted. Our engineering team will review your plans and contact you within 24 hours."
           imageSrc="https://img.b2bpic.net/free-photo/view-steel-hammer-with-other-construction-elements-tools_23-2150576378.jpg"
           imageAlt="View of steel hammer with other construction elements and tools"
-          sendingText="Sending..."
+          sendingText="Submitting Request..."
           errorText="Not sent, please try again"
           labels={{
             firstName: "First name *",
             lastName: "Last name *",
             email: "Email *",
-            company: "Company",
-            message: "Message *",
-            topic: "Project type *"
+            phone: "Phone number",
+            company: "Company / Organization",
+            message: "Project specifications & scope *",
+            topic: "Project category *",
+            pdfDrawing: "Upload PDF Drawings / Blueprints"
           }}
           placeholders={{
             firstName: "First name",
             lastName: "Last name",
-            company: "Company name",
-            message: "Tell us about your project requirements and timeline"
+            phone: "",
+            company: "Company name (optional)",
+            message: "Describe your project scope, location, dimensions, timeline, or structural specifications..."
           }}
         />
       </div>
