@@ -71,7 +71,7 @@ export default function HomePage() {
           number="02"
           label="SERVICES"
           title="Engineering Services"
-          imageSrc="https://img.b2bpic.net/free-photo/low-angle-shot-big-blue-metal-bridge-sunny-day_181624-2755.jpg"
+          imageSrc="https://img.b2bpic.net/free-photo/low-angle-shot-big-blue-metal-bridge-sunny-day_181624-2755.jpg?_wi=2"
           imageAlt="Low angle shot of a big blue metal bridge on a sunny day"
           items={[
             {
@@ -79,7 +79,7 @@ export default function HomePage() {
               description: "High-grade civil infrastructure engineering for bridges, highways, and public works.",
               tag: "Civil",
               href: "#contact",
-              imageSrc: "https://img.b2bpic.net/free-photo/low-angle-shot-big-blue-metal-bridge-sunny-day_181624-2755.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/low-angle-shot-big-blue-metal-bridge-sunny-day_181624-2755.jpg?_wi=3",
               imageAlt: "Civil Infrastructure Engineering"
             },
             {
