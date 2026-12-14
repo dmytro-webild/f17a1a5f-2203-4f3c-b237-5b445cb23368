@@ -87,40 +87,40 @@ export default function HomePage() {
               description: "Sustainable urban design and land development planning for high-density modern spaces.",
               tag: "Planning",
               href: "#contact",
-              imageSrc: "photo://urban master planning city model architecture",
-              imageAlt: "Urban Master Planning"
+              imageSrc: "https://img.b2bpic.net/free-photo/hotel_1127-4045.jpg",
+              imageAlt: "Hotel"
             },
             {
               title: "Commercial Construction",
               description: "Large-scale commercial building projects built to strict safety and engineering codes.",
               tag: "Commercial",
               href: "#contact",
-              imageSrc: "photo://commercial construction building skyscraper site",
-              imageAlt: "Commercial Construction"
+              imageSrc: "https://img.b2bpic.net/free-photo/construction-site-silhouette-sky-city-material_1127-2350.jpg",
+              imageAlt: "construction site silhouette sky city material"
             },
             {
               title: "Steel Frame Engineering",
               description: "Precision structural steel frameworks designed for maximum durability and stability.",
               tag: "Structural",
               href: "#contact",
-              imageSrc: "photo://structural steel frame engineering building",
-              imageAlt: "Steel Frame Engineering"
+              imageSrc: "https://img.b2bpic.net/free-photo/low-angle-view-modern-ceiling_1359-791.jpg",
+              imageAlt: "Low angle view of modern ceiling"
             },
             {
               title: "Eco-Friendly Building",
               description: "Sustainable construction practices reducing energy costs and environmental footprint.",
               tag: "Eco",
               href: "#contact",
-              imageSrc: "photo://sustainable eco friendly green building architecture",
-              imageAlt: "Eco-Friendly Building"
+              imageSrc: "https://img.b2bpic.net/free-photo/eco-friendly-skyscraper-with-lush-vertical-gardens_23-2151990785.jpg",
+              imageAlt: "Eco-friendly skyscraper with lush vertical gardens"
             },
             {
               title: "Foundation Engineering",
               description: "Robust deep foundation designs engineered to support complex structural loads.",
               tag: "Foundation",
               href: "#contact",
-              imageSrc: "photo://foundation engineering heavy construction machinery",
-              imageAlt: "Foundation Engineering"
+              imageSrc: "https://img.b2bpic.net/free-photo/closeup-shot-ongoing-construction-with-tracks-bulldozer-abandoned-land_181624-32699.jpg",
+              imageAlt: "Closeup shot of an ongoing construction with tracks and a bulldozer on an abandoned land"
             }
           ]}
         />
