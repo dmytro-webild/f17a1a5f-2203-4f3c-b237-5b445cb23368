@@ -2,7 +2,7 @@ import HeroGlyphField from "@/components/sections/hero/HeroGlyphField";
 import AboutStatementBoxes from "@/components/sections/about/AboutStatementBoxes";
 import ServicesPixelBoxes from "@/components/sections/features/ServicesPixelBoxes";
 import CtaGlyphResolve from "@/components/sections/statement/CtaGlyphResolve";
-import GalleryGlyphRail from "@/components/sections/gallery/GalleryGlyphRail";
+import LiquidGlassGallery from "@/components/sections/gallery/LiquidGlassGallery";
 import TestimonialPixelCarousel from "@/components/sections/testimonial/TestimonialPixelCarousel";
 import FaqPixelToggleRows from "@/components/sections/faq/FaqPixelToggleRows";
 import ContactFormPhoto from "@/components/sections/contact/ContactFormPhoto";
@@ -130,53 +130,46 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="gallery" data-webild-section="GalleryGlyphRail" data-webild-section-id="GalleryGlyphRail-1" data-section="gallery" data-scene>
-        <GalleryGlyphRail
+      <div id="gallery" data-webild-section="LiquidGlassGallery" data-webild-section-id="LiquidGlassGallery-1" data-section="gallery" data-scene>
+        <LiquidGlassGallery
           number="05"
-          title="Featured Projects"
+          title="Portfolio"
           code="SEC-05"
           items={[
             {
-              title: "Apex Commercial Complex",
-              description: "Multi-storey steel structure with modern curtain wall facade and seismic retrofitting.",
-              tag: "Commercial",
-              imageSrc: "https://img.b2bpic.net/free-photo/low-angle-shot-beautiful-glass-building-blue-sky_181624-6231.jpg",
-              imageAlt: "Low angle shot of a beautiful glass building under the blue sky"
+              title: "Compute for every lab",
+              description: "High-performance AI compute infrastructure scaled for research labs and model training.",
+              tag: "AI Infrastructure",
+              imageSrc: "photo://ai server rack quantum computing lab",
+              imageAlt: "AI compute server hardware in a technology laboratory"
             },
             {
-              title: "Harbor Truss Bridge",
-              description: "Heavy engineering steel bridge structural design and load testing implementation.",
+              title: "Robots that learn on the line",
+              description: "Autonomous industrial robotics and adaptive manufacturing systems powered by edge AI.",
+              tag: "Robotics",
+              imageSrc: "photo://robotic arm on automated assembly manufacturing line",
+              imageAlt: "Industrial robotic arm operating on an automated production line"
+            },
+            {
+              title: "Treasury on autopilot",
+              description: "Automated treasury management and financial flow operations for high-growth tech teams.",
+              tag: "Fintech",
+              imageSrc: "photo://modern digital financial dashboard and analytics screen",
+              imageAlt: "Financial analytics dashboard showing automated treasury insights"
+            },
+            {
+              title: "Uptime you can read",
+              description: "Real-time system observability and infrastructure reliability monitoring platform.",
               tag: "Infrastructure",
-              imageSrc: "https://img.b2bpic.net/free-photo/modern-bridge-with-road-signs-traffic-lights_657883-657.jpg",
-              imageAlt: "Modern bridge with road signs and traffic lights"
+              imageSrc: "photo://data center server room with blue lights and network cables",
+              imageAlt: "Data center server racks with blue LED illumination"
             },
             {
-              title: "Highrise Foundation Project",
-              description: "Deep excavation, concrete reinforcement, and structural foundation planning.",
-              tag: "Structural",
-              imageSrc: "https://img.b2bpic.net/free-photo/view-heavy-machinery-used-construction-industry_23-2151307819.jpg",
-              imageAlt: "View of heavy machinery used in the construction industry"
-            },
-            {
-              title: "Industrial Site Supervision",
-              description: "On-site quality management and engineering compliance for industrial facilities.",
-              tag: "Industrial",
-              imageSrc: "https://img.b2bpic.net/free-photo/constructors-discussing-draft_23-2147710747.jpg",
-              imageAlt: "Constructors discussing draft"
-            },
-            {
-              title: "Residential Structural Plan",
-              description: "Precision engineering plans and load calculation checks for residential builds.",
-              tag: "Residential",
-              imageSrc: "https://img.b2bpic.net/free-photo/man-enjoying-sudoku-game-paper_23-2149073695.jpg",
-              imageAlt: "Man enjoying a sudoku game on paper"
-            },
-            {
-              title: "Civic Infrastructure Design",
-              description: "Comprehensive structural documentation and material specification blueprints.",
-              tag: "Engineering",
-              imageSrc: "https://img.b2bpic.net/free-photo/blue-print-with-spirit-level-brushes_23-2148393139.jpg",
-              imageAlt: "Blue print with spirit level and brushes"
+              title: "Underwriting in minutes",
+              description: "AI-driven automated risk assessment and instant credit decisioning engine for enterprise financing.",
+              tag: "Fintech AI",
+              imageSrc: "photo://financial data analysis on screen with charts and growth",
+              imageAlt: "Automated risk assessment screen with financial charts"
             }
           ]}
         />
