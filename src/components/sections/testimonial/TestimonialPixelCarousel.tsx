@@ -18,6 +18,7 @@ export type Quote = {
   role?: string;
   imageSrc?: string;
   imageAlt?: string;
+  rating?: number;
 };
 
 export type TestimonialPixelCarouselProps = {
@@ -35,28 +36,32 @@ const DEFAULT_ITEMS: Quote[] = [
     name: "Luke Fletcher",
     role: "Project Manager",
     imageSrc: "https://img.b2bpic.net/free-photo/middle-aged-hispanic-business-person_23-2151099215.jpg",
-    imageAlt: "Middle aged hispanic business person",
+    imageAlt: "Luke Fletcher - Project Manager",
+    rating: 5,
   },
   {
     quote: "Their engineering team consistently meets our complex structural requirements.",
     name: "Abigail Foster",
     role: "Lead Architect",
     imageSrc: "https://img.b2bpic.net/free-photo/cheerful-architectural-designer-enjoying-work-process_1262-18386.jpg",
-    imageAlt: "Cheerful architectural designer enjoying work process",
+    imageAlt: "Abigail Foster - Lead Architect",
+    rating: 5,
   },
   {
     quote: "Reliable and transparent. They are my go-to firm for all local projects.",
     name: "Caleb Barnes",
     role: "Property Developer",
     imageSrc: "https://img.b2bpic.net/free-photo/happy-senior-man-reading-book_23-2148399472.jpg",
-    imageAlt: "Happy senior man reading a book",
+    imageAlt: "Caleb Barnes - Property Developer",
+    rating: 5,
   },
   {
     quote: "Safety was prioritized at every stage. A highly professional construction team.",
     name: "Holly Price",
     role: "Civil Engineer",
     imageSrc: "https://img.b2bpic.net/free-photo/smiling-engineer-with-mug_23-2147766731.jpg",
-    imageAlt: "Smiling engineer with mug",
+    imageAlt: "Holly Price - Civil Engineer",
+    rating: 5,
   },
 ];
 
@@ -69,6 +74,24 @@ const Pixels = ({ cells }: { cells: number[] }) => (
   <div aria-hidden="true" className="grid size-3 grid-cols-3 gap-px">
     {cells.map((on, index) => (
       <div key={index} className={on ? "bg-accent" : ""} />
+    ))}
+  </div>
+);
+
+const StarRating = ({ rating = 5 }: { rating?: number }) => (
+  <div className="flex items-center gap-1 text-accent" aria-label={`${rating} out of 5 stars`}>
+    {Array.from({ length: 5 }).map((_, i) => (
+      <svg
+        key={i}
+        viewBox="0 0 20 20"
+        fill={i < rating ? "currentColor" : "none"}
+        stroke="currentColor"
+        strokeWidth="1.5"
+        className="size-3.5 shrink-0"
+        aria-hidden="true"
+      >
+        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+      </svg>
     ))}
   </div>
 );
@@ -86,6 +109,7 @@ const TestimonialPixelCarousel = ({
   const rootRef = useRef<HTMLElement>(null);
   const deckRef = useRef<HTMLDivElement>(null);
   const goRef = useRef<(index: number) => void>(() => {});
+  const startAmbientRef = useRef<() => void>(() => {});
   const [selected, setSelected] = useState(0);
 
   const count = items.length;
@@ -159,7 +183,7 @@ const TestimonialPixelCarousel = ({
             const x = Math.max(w * 0.35, Math.min(w * 1.12, room));
             tl!
               .set(el, { zIndex: count + 1 }, 0)
-              .to(el, { x, rotation: 6, scale: narrow ? 0.9 : 1, duration: HALF, ease: "power2.out" }, 0)
+              .to(el, { x, rotation: 8, scale: narrow ? 0.9 : 1, duration: HALF, ease: "power2.out" }, 0)
               .call(() => {
                 el.dataset.status = "inactive";
               }, [], HALF)
@@ -192,12 +216,12 @@ const TestimonialPixelCarousel = ({
       goRef.current = goTo;
 
       cards.forEach((el, i) => {
-        gsap.set(el, { ...slot(depthOf(i)), transformOrigin: "50% 100%" });
+        gsap.set(el, { ...slot(depthOf(i)), transformOrigin: "50% 0%" });
         if (shades[i]) gsap.set(shades[i], shadeOf(depthOf(i)));
       });
 
       if (!isReduce && tilt) {
-        gsap.set(tilt, { rotationX: 24, rotationY: -10, y: 80, z: -180, transformOrigin: "50% 100%" });
+        gsap.set(tilt, { rotationX: 20, rotationY: -8, y: 60, z: -160, transformOrigin: "50% 0%" });
         gsap.set(root, { opacity: 0 });
       }
 
@@ -222,14 +246,62 @@ const TestimonialPixelCarousel = ({
       document.addEventListener("visibilitychange", onVisibility);
       startTimer();
 
+      // Ambient subtle swinging pendulum animation on top card
+      const startAmbient = () => {
+        if (isReduce || !tilt) return;
+        gsap.killTweensOf(tilt, "rotationZ");
+        gsap.to(tilt, {
+          rotationZ: 1.8,
+          duration: 2.8,
+          ease: "sine.inOut",
+          repeat: -1,
+          yoyo: true,
+        });
+      };
+      startAmbientRef.current = startAmbient;
+      startAmbient();
+
       return () => {
         io.disconnect();
         document.removeEventListener("visibilitychange", onVisibility);
         goRef.current = () => {};
+        startAmbientRef.current = () => {};
       };
     },
     { scope: deckRef, dependencies: [count, autoplay] },
   );
+
+  // Mouse move swinging tilt on hover
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (reduce || !deckRef.current) return;
+    const tilt = deckRef.current.querySelector<HTMLElement>("[data-tilt]");
+    if (!tilt) return;
+    const rect = tilt.getBoundingClientRect();
+    const nx = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2 || 1);
+    const ny = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2 || 1);
+    gsap.to(tilt, {
+      rotationZ: nx * 4,
+      rotationY: nx * 6,
+      rotationX: -ny * 4,
+      duration: 0.4,
+      ease: "power2.out",
+      overwrite: "auto",
+    });
+  };
+
+  const handlePointerLeave = () => {
+    if (reduce || !deckRef.current) return;
+    const tilt = deckRef.current.querySelector<HTMLElement>("[data-tilt]");
+    if (!tilt) return;
+    gsap.to(tilt, {
+      rotationX: 0,
+      rotationY: 0,
+      duration: 0.8,
+      ease: "power2.out",
+      overwrite: "auto",
+    });
+    startAmbientRef.current();
+  };
 
   const many = count > 1;
 
@@ -283,15 +355,23 @@ const TestimonialPixelCarousel = ({
           </div>
         </div>
 
+        {/* Top Hanging Mount & Cables Visual */}
+        <div className="flex flex-col items-center pointer-events-none mt-8 mb-[-1.5rem] z-20">
+          <div className="size-3.5 rounded-full border-2 border-accent bg-background shadow-[0_0_12px_var(--accent)]" />
+          <div className="w-0.5 h-8 bg-gradient-to-b from-accent to-border/60" />
+        </div>
+
         {/* Swinging Quote Card Container */}
         <div
           ref={deckRef}
           role="region"
           aria-roledescription="carousel"
           aria-label={title}
-          className="mx-auto mt-[clamp(2.5rem,5vw,4.5rem)] flex w-full max-w-[54em] flex-col items-center gap-8 [perspective:1600px]"
+          onPointerMove={handlePointerMove}
+          onPointerLeave={handlePointerLeave}
+          className="mx-auto flex w-full max-w-[54em] flex-col items-center gap-8 [perspective:1600px] cursor-grab active:cursor-grabbing"
         >
-          <div data-tilt className="grid w-full min-h-[22rem] md:min-h-[20rem]">
+          <div data-tilt className="grid w-full min-h-[22rem] md:min-h-[20rem] origin-top">
             {items.map((item, i) => (
               <div
                 key={i}
@@ -299,10 +379,15 @@ const TestimonialPixelCarousel = ({
                 data-effect-copy
                 data-status={i === 0 ? "active" : "inactive"}
                 aria-hidden={i !== 0}
-                className="kit-card relative col-start-1 row-start-1 flex min-w-0 flex-col justify-between gap-6 overflow-hidden p-[clamp(1.5rem,3vw,3rem)] text-card-foreground shadow-[0_1.5em_3em_-1.5em_transparent] transition-shadow duration-500 ease-out data-[status=active]:shadow-[0_1.5em_3em_-1.5em_color-mix(in_srgb,var(--accent)_20%,transparent)] [backface-visibility:hidden]"
+                className="kit-card relative col-start-1 row-start-1 flex min-w-0 flex-col justify-between gap-6 overflow-hidden pt-8 p-[clamp(1.5rem,3vw,3rem)] text-card-foreground shadow-[0_1.5em_3em_-1.5em_transparent] transition-shadow duration-500 ease-out data-[status=active]:shadow-[0_1.5em_3em_-1.5em_color-mix(in_srgb,var(--accent)_25%,transparent)] [backface-visibility:hidden] origin-top"
               >
-                {/* Card Top: Client Photo / Avatar & Badge */}
-                <div className="flex items-center justify-between border-b border-border pb-4">
+                {/* Metallic Hanging Ring Grommet */}
+                <div aria-hidden="true" className="absolute top-2.5 left-1/2 -translate-x-1/2 flex items-center justify-center size-5 rounded-full border border-border bg-background shadow-inner">
+                  <div className="size-2 rounded-full bg-accent/90" />
+                </div>
+
+                {/* Card Top: Client Photo / Avatar & Rating */}
+                <div className="flex items-center justify-between border-b border-border pb-4 pt-1">
                   <div className="flex items-center gap-3">
                     {item.imageSrc && (
                       <div className="relative size-12 shrink-0 overflow-hidden rounded-none border border-border bg-background">
@@ -326,7 +411,8 @@ const TestimonialPixelCarousel = ({
                       )}
                     </div>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-col items-end gap-1">
+                    <StarRating rating={item.rating ?? 5} />
                     <span className="font-mono text-[length:var(--text-label)] text-accent">
                       [{String(i + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}]
                     </span>
@@ -342,10 +428,15 @@ const TestimonialPixelCarousel = ({
                 </p>
 
                 {/* Card Bottom / Footer accent */}
-                <div data-meta className="flex items-center gap-2 border-t border-border/60 pt-3">
-                  <div aria-hidden="true" className="size-1.5 bg-accent shrink-0" />
-                  <span className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
-                    Verified Client Review
+                <div data-meta className="flex items-center justify-between border-t border-border/60 pt-3">
+                  <div className="flex items-center gap-2">
+                    <div aria-hidden="true" className="size-1.5 bg-accent shrink-0" />
+                    <span className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+                      Verified Client Review
+                    </span>
+                  </div>
+                  <span className="text-[length:var(--text-label)] font-mono uppercase tracking-wider text-accent/80">
+                    Swinging Badge
                   </span>
                 </div>
 
